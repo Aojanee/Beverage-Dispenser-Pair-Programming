@@ -1,0 +1,35 @@
+[
+  {
+    "ingredient_id": "COFFEE_LIQUID",
+    "name": "咖啡液",
+    "unit": "ml",
+    "amount_per_serving": 30,
+    "version": 1,
+    "enabled": true
+  },
+  {
+    "ingredient_id": "MILK",
+    "name": "牛奶",
+    "unit": "ml",
+    "amount_per_serving": 50,
+    "version": 1,
+    "enabled": true
+  },
+  {
+    "ingredient_id": "PEARL",
+    "name": "珍珠",
+    "unit": "g",
+    "amount_per_serving": 20,
+    "version": 1,
+    "enabled": true
+  },
+  {
+    "ingredient_id": "ICE_CUBE",
+    "name": "冰块",
+    "unit": "个",
+    "amount_per_serving": 4,
+    "version": 1,
+    "enabled": true
+  }
+]
+

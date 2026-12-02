@@ -1,0 +1,23 @@
+{
+  "order_id": "O20261201001",
+  "user_id": "test-user",
+  "items": [
+    {
+      "ingredient_id": "COFFEE_LIQUID",
+      "servings": 2,
+      "amount_per_serving": 30,
+      "unit": "ml",
+      "ingredient_version": 1,
+      "recipe_version": 1
+    },
+    {
+      "ingredient_id": "PEARL",
+      "servings": 1,
+      "amount_per_serving": 20,
+      "unit": "g",
+      "ingredient_version": 1,
+      "recipe_version": 1
+    }
+  ]
+}
+
