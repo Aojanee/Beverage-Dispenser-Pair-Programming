@@ -2,57 +2,62 @@
 
 ## 1. 运行环境
 
-- Python 3.9 或更新版本
+- Python 3.10 或更新版本
 - Tkinter（Python 标准库；Windows 官方 Python 安装包通常自带）
 - 不需要安装第三方 Python 包
 
-## 2. 运行
+## 2. 运行方式
 
-在本目录执行：
+**默认模式：连接团队整合后的后端。**
+
+在仓库根目录执行：
+
+```bash
+python -m GUI.main
+```
+
+也可以进入 `GUI` 目录后执行：
 
 ```bash
 python main.py
 ```
 
+默认启动时，GUI 使用 `create_demo_application()` 创建共享应用，再通过 `IntegratedGUIBackend` 连接食材、库存、机器和销售模块。应用实例会一直保留到窗口关闭，退出时清理临时演示数据。
+
+**独立模拟模式：**
+
+```bash
+python -m GUI.main --demo
+```
+
 模拟制作失败并展示退款状态：
 
 ```bash
-python main.py --demo-failure
+python -m GUI.main --demo-failure
 ```
 
-默认启动 `DemoBackend`，可以独立演示食材选择、数量增减、订单创建、模拟支付、取消订单、订单状态展示和失败退款提示。
+`--demo` 和 `--demo-failure` 使用 GUI 原有的 `DemoBackend`，不连接团队整合模块。保留该模式用于界面单独演示和故障分支展示。
 
-## 3. 当前代码与团队后端的对应关系
+## 3. GUI 与后端接口
 
-GUI 通过 `Backend` 接口调用后端，不在界面层直接修改库存或实现支付。
+GUI 通过 `Backend` 接口调用后端，不在界面层直接修改库存、收款或执行制饮。
 
-- `SalesServiceBackend` 已按仓库 `sales/sales.py` 的实际接口适配：`create_order(machine_id, RecipeItem...)`、`pay(order_id)`、`cancel_order(order_id)`、`get_order_status(order_id)`。
-- 销售端金额单位为人民币分，GUI 统一格式化为元。
-- 食材目录字段映射 `ingredient_id`、`name`、`unit_price`、`unit`、`enabled`。
-- 当前销售端 `create_order` 只接收 `machine_id` 和食材编号/整数份数，没有 `drink_id`、杯型、甜度、冰量或独立报价接口。因此本版 GUI 只提交后端已经支持的食材清单，不伪造这些参数；预估金额仅用于界面参考，订单创建后以销售端返回的 `payable_amount` 为准。
-- 当前机器维护代码提供 `MachineService.is_sellable(machine_id)`；数据端库存代码提供库存查询，但库存不由 GUI 修改。
+- 默认使用 `beverage_backend.gui_backend.IntegratedGUIBackend`。
+- 集成入口由 `beverage_backend.application.create_demo_application()` 创建。
+- 食材目录返回 `ingredient_id`、`name`、`unit_price`、`unit`、`available_quantity` 和 `enabled`。
+- GUI 下单统一提交机器编号、食材编号和正整数份数；当前销售端没有 `drink_id`、杯型、甜度、冰量或独立报价接口，因此本版不伪造这些参数。
+- 金额使用人民币分。界面预估金额仅供参考，订单创建后以销售端返回的 `payable_amount` 为准。
+- 库存检查、预留、结算和退款由后端负责；GUI 只展示后端返回的订单、支付、制作和库存状态。
 
-## 4. 接入真实模块
+## 4. 当前演示边界
 
-团队集成入口创建好真实 `SalesService` 后，可注入适配器：
+默认整合后端使用同一进程内的食材、SQLite 库存、模拟机器和销售服务：
 
-```python
-from tkinter import Tk
-from backend import SalesServiceBackend
-from main import BeverageGUI
-
-# sales_service 必须由团队用真实 IngredientPort、InventoryPort、MachinePort 创建。
-backend = SalesServiceBackend(
-    sales_service,
-    ingredient_provider=ingredient_service,
-    machine_status_provider=machine_service,
-)
-root = Tk()
-BeverageGUI(root, backend)
-root.mainloop()
-```
-
-其中 `ingredient_service` 是创建 `SalesService` 时使用的同一个食材端服务对象，`machine_service` 是创建 `SalesService` 时使用的同一个机器维护服务对象。真实接入时还需按团队最终集成入口调整导入路径。如需在界面显示数据端的实时可用库存，可在 `SalesServiceBackend` 外层扩展 `list_ingredients()`，将库存服务返回的 `available_qty` 合并到 `IngredientView.available_quantity`。库存校验和预留仍由销售端/数据端完成，不能只依赖 GUI 的显示值。
+- 食材、库存、机器和销售模块通过统一应用实例连接。
+- 支付和设备制饮仍为模拟实现，不是真实支付渠道或实体设备。
+- 演示应用使用临时目录初始化库存和食材数据，窗口关闭后清理。
+- 订单、支付和设备状态目前保存在内存中；程序重启后不能完整恢复原订单。
+- `current_order.json` 只保存 GUI 最近一次订单号、机器号和购物配置，不是后端订单数据库。若启动后提示旧订单无法查询，应先核实旧订单，再按界面提示清除本地记录。
 
 ## 5. 状态和异常处理
 
@@ -60,18 +65,32 @@ root.mainloop()
 - 支付中、制作中、制作结果待确认、退款中只允许查询状态。
 - 制作完成、已取消、已退款等终态允许开始新订单。
 - 网络或查询异常时保留已获得的原订单号，并提示先查询原订单，不自动创建第二笔订单。
-- 当前仓库销售端 `create_order()` 尚未接收 `request_id/idempotency_key`。若将来通过网络调用时出现“创建订单请求已到达后端、但响应丢失”，需要销售端补充幂等键后才能可靠找回该订单；GUI 单独无法保证这一场景不重复创建。
-- `current_order.json` 仅保存 GUI 最近一次订单号、机器号和购物配置，不代表后端订单持久化。仓库销售端当前为内存状态，进程重启后仍需后端数据库/持久化方案才能真正恢复订单。
+- 库存显示仅用于选择提示；提交订单和支付时仍以销售端、库存端的实时校验结果为准。
 
-## 6. 文件结构
+## 6. 验证
+
+在仓库根目录执行 GUI 测试：
+
+```bash
+python -m unittest discover -s GUI/tests -v
+```
+
+执行仓库统一测试：
+
+```bash
+python -m beverage_backend.verify
+```
+
+新增的集成测试不启动 Tk 窗口，直接验证 GUI 适配器能否读取整合食材目录、创建订单、取消订单并完成模拟制饮。
+
+## 7. 文件结构
 
 ```text
 GUI/
-├── main.py       # Tkinter 图形界面
-├── backend.py    # Demo 后端与销售端适配器
-└── README.md     # 运行与接口说明
+├── main.py                         # Tkinter 图形界面及整合后端启动入口
+├── backend.py                      # GUI 数据结构、后端协议和独立模拟后端
+├── README.md                       # 运行与接口说明
+└── tests/
+    ├── test_backend.py             # 独立模拟后端测试
+    └── test_integrated_backend.py  # 团队整合后端接口测试
 ```
-
-## 7. 重要边界
-
-本提交是 GUI 第一版，可独立运行并演示交互；真实跨模块运行需要团队在统一入口中构造 `SalesService`，并将食材端、数据端和机器维护端的实现注入其接口。当前仓库销售端是 Python 类接口而非独立 HTTP 服务，不能仅凭 GUI 地址直接调用；需要团队集成入口或后续增加销售端 HTTP 适配层。

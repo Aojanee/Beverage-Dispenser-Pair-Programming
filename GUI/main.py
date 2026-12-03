@@ -1,14 +1,22 @@
-"""自动饮料机 GUI（第一部分）。Python 3.9+，仅依赖标准库 Tkinter。"""
+"""自动饮料机 GUI（第一部分）。Python 3.10+，仅依赖标准库 Tkinter。"""
 from __future__ import annotations
 
 import json
+import sys
 import tkinter as tk
 from pathlib import Path
 from tkinter import messagebox, ttk
 
-from backend import Backend, DemoBackend, OrderView
-
 APP_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = APP_DIR.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+if __package__:
+    from .backend import Backend, DemoBackend, OrderView
+else:
+    from backend import Backend, DemoBackend, OrderView
+
 STATE_FILE = APP_DIR / "current_order.json"
 
 STATUS_TEXT = {
@@ -25,7 +33,6 @@ STATUS_TEXT = {
     "cancel_pending": "取消处理中",
     "cancelled": "已取消",
     "refund_pending": "退款中",
-    "refunded": "已退款",
     "inventory_exception": "库存异常，待处理",
     "payment_failed": "支付失败",
 }
@@ -39,9 +46,10 @@ PRODUCTION_TEXT = {
 
 
 class BeverageGUI:
-    def __init__(self, root: tk.Tk, backend: Backend) -> None:
+    def __init__(self, root: tk.Tk, backend: Backend, backend_label: str = "整合后端") -> None:
         self.root = root
         self.backend = backend
+        self.backend_label = backend_label
         self.ingredients = list(backend.list_ingredients())
         self.cart: dict[str, int] = {}
         self.current_order: OrderView | None = None
@@ -142,7 +150,7 @@ class BeverageGUI:
         self.new_btn = ttk.Button(actions, text="新订单 / 清空选择", command=self._new_order)
         self.new_btn.pack(fill="x", pady=3)
 
-        footer = tk.Label(self.root, text="课程演示界面：默认使用模拟后端；接入真实销售端后，支付与库存结果由后端负责。",
+        footer = tk.Label(self.root, text=f"课程演示界面：当前使用{self.backend_label}；支付与设备为模拟实现，订单状态由后端返回。",
                           bg="#e8eef4", fg="#536879", font=("Microsoft YaHei UI", 9), anchor="w", padx=18, pady=7)
         footer.pack(fill="x", side="bottom")
 
@@ -358,17 +366,67 @@ class BeverageGUI:
         return f"¥{cents / 100:.2f}"
 
 
+def _show_startup_error(error: Exception) -> None:
+    detail = (
+        f"无法启动整合后端：{error}\n\n"
+        "请确认从项目根目录或 GUI 目录启动，并检查项目文件是否完整。"
+    )
+    try:
+        dialog_root = tk.Tk()
+        dialog_root.withdraw()
+        messagebox.showerror("自动饮料机启动失败", detail, parent=dialog_root)
+        dialog_root.destroy()
+    except tk.TclError:
+        print(detail, file=sys.stderr)
+
+
 def main() -> None:
     import argparse
+
     parser = argparse.ArgumentParser(description="自动饮料机 GUI")
-    parser.add_argument("--demo-failure", action="store_true", help="下一笔模拟支付后触发制作失败/退款分支")
+    parser.add_argument(
+        "--demo",
+        action="store_true",
+        help="使用 GUI 内置的独立模拟后端，不连接整合业务模块",
+    )
+    parser.add_argument(
+        "--demo-failure",
+        action="store_true",
+        help="使用独立模拟后端，并让下一笔订单进入制作失败/退款分支",
+    )
     args = parser.parse_args()
-    backend = DemoBackend()
-    if args.demo_failure:
-        backend.set_next_production_result("fail")
-    root = tk.Tk()
-    BeverageGUI(root, backend)
-    root.mainloop()
+
+    # 保留原 GUI 的独立演示方式；默认启动则连接团队整合后的业务模块。
+    if args.demo or args.demo_failure:
+        backend = DemoBackend()
+        if args.demo_failure:
+            backend.set_next_production_result("fail")
+        root = tk.Tk()
+        BeverageGUI(root, backend, backend_label="独立模拟后端")
+        root.mainloop()
+        return
+
+    try:
+        from beverage_backend.application import create_demo_application
+        from beverage_backend.gui_backend import IntegratedGUIBackend
+
+        application = create_demo_application()
+    except Exception as exc:
+        _show_startup_error(exc)
+        raise SystemExit(1) from exc
+
+    try:
+        backend = IntegratedGUIBackend(application)
+        root = tk.Tk()
+        BeverageGUI(
+            root,
+            backend,
+            backend_label="整合后端（模拟支付与设备）",
+        )
+        root.mainloop()
+    finally:
+        # 应用级临时数据库和食材副本必须一直存活到窗口关闭。
+        application.close()
 
 
 if __name__ == "__main__":
