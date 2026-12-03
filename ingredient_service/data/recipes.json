@@ -1,0 +1,8 @@
+[
+ {"drink_id":"D001","name":"美式咖啡","recipe_version":1,"items":[{"ingredient_id":"I001","amount_per_cup":30},{"ingredient_id":"I003","amount_per_cup":150}]},
+ {"drink_id":"D002","name":"奶咖","recipe_version":1,"items":[{"ingredient_id":"I001","amount_per_cup":30},{"ingredient_id":"I003","amount_per_cup":100},{"ingredient_id":"I004","amount_per_cup":20}]},
+ {"drink_id":"D003","name":"冰甜美式","recipe_version":1,"items":[{"ingredient_id":"I001","amount_per_cup":30},{"ingredient_id":"I002","amount_per_cup":10},{"ingredient_id":"I003","amount_per_cup":150},{"ingredient_id":"I005","amount_per_cup":3}]},
+ {"drink_id":"D004","name":"香甜奶咖","recipe_version":1,"items":[{"ingredient_id":"I001","amount_per_cup":30},{"ingredient_id":"I003","amount_per_cup":100},{"ingredient_id":"I004","amount_per_cup":20},{"ingredient_id":"I002","amount_per_cup":10}]},
+ {"drink_id":"D005","name":"冰奶咖","recipe_version":1,"items":[{"ingredient_id":"I001","amount_per_cup":30},{"ingredient_id":"I003","amount_per_cup":100},{"ingredient_id":"I004","amount_per_cup":20},{"ingredient_id":"I005","amount_per_cup":3}]},
+ {"drink_id":"D006","name":"双份浓美式","recipe_version":1,"items":[{"ingredient_id":"I001","amount_per_cup":60},{"ingredient_id":"I003","amount_per_cup":100}]}
+]

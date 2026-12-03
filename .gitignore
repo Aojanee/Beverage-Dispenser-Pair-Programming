@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+/tests/data_maintenance/tmp/
+/demo-data-maintenance.sqlite3
+/data-maintenance.sqlite3

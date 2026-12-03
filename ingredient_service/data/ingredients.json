@@ -1,0 +1,7 @@
+[
+ {"ingredient_id":"I001","name":"咖啡液","category":"base","unit":"ml","amount_per_serving":30,"unit_price":300,"enabled":true,"ingredient_version":1},
+ {"ingredient_id":"I002","name":"糖浆","category":"sweetener","unit":"ml","amount_per_serving":10,"unit_price":50,"enabled":true,"ingredient_version":1},
+ {"ingredient_id":"I003","name":"水","category":"liquid","unit":"ml","amount_per_serving":50,"unit_price":0,"enabled":true,"ingredient_version":1},
+ {"ingredient_id":"I004","name":"奶粉","category":"dairy","unit":"g","amount_per_serving":10,"unit_price":100,"enabled":true,"ingredient_version":1},
+ {"ingredient_id":"I005","name":"冰块","category":"extra","unit":"个","amount_per_serving":1,"unit_price":0,"enabled":true,"ingredient_version":1}
+]
