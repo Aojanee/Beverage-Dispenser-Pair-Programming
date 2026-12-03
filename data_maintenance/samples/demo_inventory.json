@@ -1,0 +1,39 @@
+[
+  {
+    "ingredient_id": "COFFEE_LIQUID",
+    "display_name": "咖啡液",
+    "unit": "ml",
+    "stock_qty": 300,
+    "reserved_qty": 0,
+    "safety_stock": 60,
+    "enabled": true
+  },
+  {
+    "ingredient_id": "MILK",
+    "display_name": "牛奶",
+    "unit": "ml",
+    "stock_qty": 500,
+    "reserved_qty": 0,
+    "safety_stock": 100,
+    "enabled": true
+  },
+  {
+    "ingredient_id": "PEARL",
+    "display_name": "珍珠",
+    "unit": "g",
+    "stock_qty": 200,
+    "reserved_qty": 0,
+    "safety_stock": 40,
+    "enabled": true
+  },
+  {
+    "ingredient_id": "ICE_CUBE",
+    "display_name": "冰块",
+    "unit": "个",
+    "stock_qty": 100,
+    "reserved_qty": 0,
+    "safety_stock": 20,
+    "enabled": true
+  }
+]
+

@@ -1,0 +1,1460 @@
+{
+  "sample_format_version": 1,
+  "description": "真实后端方法输出的JSON快照；支付与设备模拟；每个案例独立初始化。",
+  "usage": "供字段理解与界面开发参考；不是HTTP响应或正在运行的订单数据库。",
+  "units": {
+    "money": "人民币分",
+    "order_quantity": "整数份",
+    "inventory_and_shortage": "ml/g/个"
+  },
+  "initial": {
+    "machine_id": "M01",
+    "ingredients": [
+      {
+        "ingredient_id": "I001",
+        "name": "咖啡液",
+        "unit_price": 300,
+        "unit": "份",
+        "available_quantity": 10,
+        "enabled": true
+      },
+      {
+        "ingredient_id": "I002",
+        "name": "糖浆",
+        "unit_price": 50,
+        "unit": "份",
+        "available_quantity": 10,
+        "enabled": true
+      },
+      {
+        "ingredient_id": "I003",
+        "name": "水",
+        "unit_price": 0,
+        "unit": "份",
+        "available_quantity": 10,
+        "enabled": true
+      },
+      {
+        "ingredient_id": "I004",
+        "name": "奶粉",
+        "unit_price": 100,
+        "unit": "份",
+        "available_quantity": 10,
+        "enabled": true
+      },
+      {
+        "ingredient_id": "I005",
+        "name": "冰块",
+        "unit_price": 0,
+        "unit": "份",
+        "available_quantity": 10,
+        "enabled": true
+      }
+    ],
+    "available_recipes": [
+      {
+        "drink_id": "D001",
+        "name": "美式咖啡",
+        "recipe_version": 1,
+        "items": [
+          {
+            "ingredient_id": "I001",
+            "amount_per_serving": 30,
+            "unit": "ml",
+            "ingredient_version": 1,
+            "unit_price": 300,
+            "quantity": 1,
+            "amount": 30
+          },
+          {
+            "ingredient_id": "I003",
+            "amount_per_serving": 50,
+            "unit": "ml",
+            "ingredient_version": 1,
+            "unit_price": 0,
+            "quantity": 3,
+            "amount": 150
+          }
+        ],
+        "stock_status": "AVAILABLE_AT_CHECK",
+        "additional_servings": 4
+      },
+      {
+        "drink_id": "D006",
+        "name": "双份浓美式",
+        "recipe_version": 1,
+        "items": [
+          {
+            "ingredient_id": "I001",
+            "amount_per_serving": 30,
+            "unit": "ml",
+            "ingredient_version": 1,
+            "unit_price": 300,
+            "quantity": 2,
+            "amount": 60
+          },
+          {
+            "ingredient_id": "I003",
+            "amount_per_serving": 50,
+            "unit": "ml",
+            "ingredient_version": 1,
+            "unit_price": 0,
+            "quantity": 2,
+            "amount": 100
+          }
+        ],
+        "stock_status": "AVAILABLE_AT_CHECK",
+        "additional_servings": 4
+      },
+      {
+        "drink_id": "D002",
+        "name": "奶咖",
+        "recipe_version": 1,
+        "items": [
+          {
+            "ingredient_id": "I001",
+            "amount_per_serving": 30,
+            "unit": "ml",
+            "ingredient_version": 1,
+            "unit_price": 300,
+            "quantity": 1,
+            "amount": 30
+          },
+          {
+            "ingredient_id": "I003",
+            "amount_per_serving": 50,
+            "unit": "ml",
+            "ingredient_version": 1,
+            "unit_price": 0,
+            "quantity": 2,
+            "amount": 100
+          },
+          {
+            "ingredient_id": "I004",
+            "amount_per_serving": 10,
+            "unit": "g",
+            "ingredient_version": 1,
+            "unit_price": 100,
+            "quantity": 2,
+            "amount": 20
+          }
+        ],
+        "stock_status": "AVAILABLE_AT_CHECK",
+        "additional_servings": 5
+      },
+      {
+        "drink_id": "D004",
+        "name": "香甜奶咖",
+        "recipe_version": 1,
+        "items": [
+          {
+            "ingredient_id": "I001",
+            "amount_per_serving": 30,
+            "unit": "ml",
+            "ingredient_version": 1,
+            "unit_price": 300,
+            "quantity": 1,
+            "amount": 30
+          },
+          {
+            "ingredient_id": "I003",
+            "amount_per_serving": 50,
+            "unit": "ml",
+            "ingredient_version": 1,
+            "unit_price": 0,
+            "quantity": 2,
+            "amount": 100
+          },
+          {
+            "ingredient_id": "I004",
+            "amount_per_serving": 10,
+            "unit": "g",
+            "ingredient_version": 1,
+            "unit_price": 100,
+            "quantity": 2,
+            "amount": 20
+          },
+          {
+            "ingredient_id": "I002",
+            "amount_per_serving": 10,
+            "unit": "ml",
+            "ingredient_version": 1,
+            "unit_price": 50,
+            "quantity": 1,
+            "amount": 10
+          }
+        ],
+        "stock_status": "AVAILABLE_AT_CHECK",
+        "additional_servings": 6
+      },
+      {
+        "drink_id": "D003",
+        "name": "冰甜美式",
+        "recipe_version": 1,
+        "items": [
+          {
+            "ingredient_id": "I001",
+            "amount_per_serving": 30,
+            "unit": "ml",
+            "ingredient_version": 1,
+            "unit_price": 300,
+            "quantity": 1,
+            "amount": 30
+          },
+          {
+            "ingredient_id": "I002",
+            "amount_per_serving": 10,
+            "unit": "ml",
+            "ingredient_version": 1,
+            "unit_price": 50,
+            "quantity": 1,
+            "amount": 10
+          },
+          {
+            "ingredient_id": "I003",
+            "amount_per_serving": 50,
+            "unit": "ml",
+            "ingredient_version": 1,
+            "unit_price": 0,
+            "quantity": 3,
+            "amount": 150
+          },
+          {
+            "ingredient_id": "I005",
+            "amount_per_serving": 1,
+            "unit": "个",
+            "ingredient_version": 1,
+            "unit_price": 0,
+            "quantity": 3,
+            "amount": 3
+          }
+        ],
+        "stock_status": "AVAILABLE_AT_CHECK",
+        "additional_servings": 8
+      },
+      {
+        "drink_id": "D005",
+        "name": "冰奶咖",
+        "recipe_version": 1,
+        "items": [
+          {
+            "ingredient_id": "I001",
+            "amount_per_serving": 30,
+            "unit": "ml",
+            "ingredient_version": 1,
+            "unit_price": 300,
+            "quantity": 1,
+            "amount": 30
+          },
+          {
+            "ingredient_id": "I003",
+            "amount_per_serving": 50,
+            "unit": "ml",
+            "ingredient_version": 1,
+            "unit_price": 0,
+            "quantity": 2,
+            "amount": 100
+          },
+          {
+            "ingredient_id": "I004",
+            "amount_per_serving": 10,
+            "unit": "g",
+            "ingredient_version": 1,
+            "unit_price": 100,
+            "quantity": 2,
+            "amount": 20
+          },
+          {
+            "ingredient_id": "I005",
+            "amount_per_serving": 1,
+            "unit": "个",
+            "ingredient_version": 1,
+            "unit_price": 0,
+            "quantity": 3,
+            "amount": 3
+          }
+        ],
+        "stock_status": "AVAILABLE_AT_CHECK",
+        "additional_servings": 8
+      }
+    ],
+    "inventory": [
+      {
+        "ingredient_id": "I001",
+        "display_name": "咖啡液",
+        "unit": "ml",
+        "stock_qty": 300,
+        "reserved_qty": 0,
+        "available_qty": 300,
+        "safety_stock": 60,
+        "enabled": true,
+        "updated_at": "2026-12-03T08:45:50+00:00"
+      },
+      {
+        "ingredient_id": "I002",
+        "display_name": "糖浆",
+        "unit": "ml",
+        "stock_qty": 100,
+        "reserved_qty": 0,
+        "available_qty": 100,
+        "safety_stock": 20,
+        "enabled": true,
+        "updated_at": "2026-12-03T08:45:50+00:00"
+      },
+      {
+        "ingredient_id": "I003",
+        "display_name": "水",
+        "unit": "ml",
+        "stock_qty": 500,
+        "reserved_qty": 0,
+        "available_qty": 500,
+        "safety_stock": 100,
+        "enabled": true,
+        "updated_at": "2026-12-03T08:45:50+00:00"
+      },
+      {
+        "ingredient_id": "I004",
+        "display_name": "奶粉",
+        "unit": "g",
+        "stock_qty": 100,
+        "reserved_qty": 0,
+        "available_qty": 100,
+        "safety_stock": 20,
+        "enabled": true,
+        "updated_at": "2026-12-03T08:45:50+00:00"
+      },
+      {
+        "ingredient_id": "I005",
+        "display_name": "冰块",
+        "unit": "个",
+        "stock_qty": 10,
+        "reserved_qty": 0,
+        "available_qty": 10,
+        "safety_stock": 2,
+        "enabled": true,
+        "updated_at": "2026-12-03T08:45:50+00:00"
+      }
+    ],
+    "machine": {
+      "machine_id": "M01",
+      "status": "ONLINE",
+      "sellable": true,
+      "slots": [
+        {
+          "slot_id": "A1",
+          "sku_id": "I001",
+          "capacity": 20,
+          "qty_ref": 10,
+          "sale_state": "ON_SALE",
+          "sellable": true,
+          "amount_per_serving": 30,
+          "unit": "ml"
+        },
+        {
+          "slot_id": "A2",
+          "sku_id": "I002",
+          "capacity": 20,
+          "qty_ref": 10,
+          "sale_state": "ON_SALE",
+          "sellable": true,
+          "amount_per_serving": 10,
+          "unit": "ml"
+        },
+        {
+          "slot_id": "A3",
+          "sku_id": "I003",
+          "capacity": 20,
+          "qty_ref": 10,
+          "sale_state": "ON_SALE",
+          "sellable": true,
+          "amount_per_serving": 50,
+          "unit": "ml"
+        },
+        {
+          "slot_id": "A4",
+          "sku_id": "I004",
+          "capacity": 20,
+          "qty_ref": 10,
+          "sale_state": "ON_SALE",
+          "sellable": true,
+          "amount_per_serving": 10,
+          "unit": "g"
+        },
+        {
+          "slot_id": "A5",
+          "sku_id": "I005",
+          "capacity": 20,
+          "qty_ref": 10,
+          "sale_state": "ON_SALE",
+          "sellable": true,
+          "amount_per_serving": 1,
+          "unit": "个"
+        }
+      ],
+      "restock_pending": false
+    },
+    "user_summary": {
+      "user_id": "anon-b39a572286e44007acc5a2a86acd6132",
+      "buy_count": 0,
+      "favorite_drink": null,
+      "last_buy_at": null,
+      "total_amount_cents": 0
+    }
+  },
+  "scenarios": {
+    "normal_purchase": {
+      "request": {
+        "machine_id": "M01",
+        "items": {
+          "I001": 2,
+          "I003": 3
+        }
+      },
+      "created_order": {
+        "order_id": "8d9bb1e7ce804bcc9f0a4d0bb1b81225",
+        "machine_id": "M01",
+        "payable_amount": 600,
+        "order_status": "pending_payment",
+        "payment_status": "unpaid",
+        "production_status": "not_started",
+        "inventory_status": "not_reserved",
+        "error_code": null,
+        "shortages": []
+      },
+      "result": {
+        "order_id": "8d9bb1e7ce804bcc9f0a4d0bb1b81225",
+        "machine_id": "M01",
+        "payable_amount": 600,
+        "order_status": "completed",
+        "payment_status": "paid",
+        "production_status": "success",
+        "inventory_status": "settled",
+        "error_code": null,
+        "shortages": []
+      },
+      "after": {
+        "inventory": [
+          {
+            "ingredient_id": "I001",
+            "display_name": "咖啡液",
+            "unit": "ml",
+            "stock_qty": 240,
+            "reserved_qty": 0,
+            "available_qty": 240,
+            "safety_stock": 60,
+            "enabled": true,
+            "updated_at": "2026-12-03T08:45:50+00:00"
+          },
+          {
+            "ingredient_id": "I002",
+            "display_name": "糖浆",
+            "unit": "ml",
+            "stock_qty": 100,
+            "reserved_qty": 0,
+            "available_qty": 100,
+            "safety_stock": 20,
+            "enabled": true,
+            "updated_at": "2026-12-03T08:45:50+00:00"
+          },
+          {
+            "ingredient_id": "I003",
+            "display_name": "水",
+            "unit": "ml",
+            "stock_qty": 350,
+            "reserved_qty": 0,
+            "available_qty": 350,
+            "safety_stock": 100,
+            "enabled": true,
+            "updated_at": "2026-12-03T08:45:50+00:00"
+          },
+          {
+            "ingredient_id": "I004",
+            "display_name": "奶粉",
+            "unit": "g",
+            "stock_qty": 100,
+            "reserved_qty": 0,
+            "available_qty": 100,
+            "safety_stock": 20,
+            "enabled": true,
+            "updated_at": "2026-12-03T08:45:50+00:00"
+          },
+          {
+            "ingredient_id": "I005",
+            "display_name": "冰块",
+            "unit": "个",
+            "stock_qty": 10,
+            "reserved_qty": 0,
+            "available_qty": 10,
+            "safety_stock": 2,
+            "enabled": true,
+            "updated_at": "2026-12-03T08:45:50+00:00"
+          }
+        ],
+        "machine": {
+          "machine_id": "M01",
+          "status": "ONLINE",
+          "sellable": true,
+          "slots": [
+            {
+              "slot_id": "A1",
+              "sku_id": "I001",
+              "capacity": 20,
+              "qty_ref": 8,
+              "sale_state": "ON_SALE",
+              "sellable": true,
+              "amount_per_serving": 30,
+              "unit": "ml"
+            },
+            {
+              "slot_id": "A2",
+              "sku_id": "I002",
+              "capacity": 20,
+              "qty_ref": 10,
+              "sale_state": "ON_SALE",
+              "sellable": true,
+              "amount_per_serving": 10,
+              "unit": "ml"
+            },
+            {
+              "slot_id": "A3",
+              "sku_id": "I003",
+              "capacity": 20,
+              "qty_ref": 7,
+              "sale_state": "ON_SALE",
+              "sellable": true,
+              "amount_per_serving": 50,
+              "unit": "ml"
+            },
+            {
+              "slot_id": "A4",
+              "sku_id": "I004",
+              "capacity": 20,
+              "qty_ref": 10,
+              "sale_state": "ON_SALE",
+              "sellable": true,
+              "amount_per_serving": 10,
+              "unit": "g"
+            },
+            {
+              "slot_id": "A5",
+              "sku_id": "I005",
+              "capacity": 20,
+              "qty_ref": 10,
+              "sale_state": "ON_SALE",
+              "sellable": true,
+              "amount_per_serving": 1,
+              "unit": "个"
+            }
+          ],
+          "restock_pending": false
+        },
+        "user_summary": {
+          "user_id": "anon-ef87611069974de7a6223c3831fa6bdc",
+          "buy_count": 1,
+          "favorite_drink": "CUSTOM-f8b013f4afc092c2",
+          "last_buy_at": "2026-12-03T08:45:50+00:00",
+          "total_amount_cents": 600,
+          "drink_counts": {
+            "CUSTOM-f8b013f4afc092c2": 1
+          }
+        }
+      }
+    },
+    "cancel_before_payment": {
+      "request": {
+        "machine_id": "M01",
+        "items": {
+          "I001": 2,
+          "I003": 3
+        }
+      },
+      "created_order": {
+        "order_id": "48c72413f11e47008dcb666c5d7b38a5",
+        "machine_id": "M01",
+        "payable_amount": 600,
+        "order_status": "pending_payment",
+        "payment_status": "unpaid",
+        "production_status": "not_started",
+        "inventory_status": "not_reserved",
+        "error_code": null,
+        "shortages": []
+      },
+      "result": {
+        "order_id": "48c72413f11e47008dcb666c5d7b38a5",
+        "machine_id": "M01",
+        "payable_amount": 600,
+        "order_status": "cancelled",
+        "payment_status": "unpaid",
+        "production_status": "not_started",
+        "inventory_status": "not_reserved",
+        "error_code": null,
+        "shortages": []
+      },
+      "after": {
+        "inventory": [
+          {
+            "ingredient_id": "I001",
+            "display_name": "咖啡液",
+            "unit": "ml",
+            "stock_qty": 300,
+            "reserved_qty": 0,
+            "available_qty": 300,
+            "safety_stock": 60,
+            "enabled": true,
+            "updated_at": "2026-12-03T08:45:50+00:00"
+          },
+          {
+            "ingredient_id": "I002",
+            "display_name": "糖浆",
+            "unit": "ml",
+            "stock_qty": 100,
+            "reserved_qty": 0,
+            "available_qty": 100,
+            "safety_stock": 20,
+            "enabled": true,
+            "updated_at": "2026-12-03T08:45:50+00:00"
+          },
+          {
+            "ingredient_id": "I003",
+            "display_name": "水",
+            "unit": "ml",
+            "stock_qty": 500,
+            "reserved_qty": 0,
+            "available_qty": 500,
+            "safety_stock": 100,
+            "enabled": true,
+            "updated_at": "2026-12-03T08:45:50+00:00"
+          },
+          {
+            "ingredient_id": "I004",
+            "display_name": "奶粉",
+            "unit": "g",
+            "stock_qty": 100,
+            "reserved_qty": 0,
+            "available_qty": 100,
+            "safety_stock": 20,
+            "enabled": true,
+            "updated_at": "2026-12-03T08:45:50+00:00"
+          },
+          {
+            "ingredient_id": "I005",
+            "display_name": "冰块",
+            "unit": "个",
+            "stock_qty": 10,
+            "reserved_qty": 0,
+            "available_qty": 10,
+            "safety_stock": 2,
+            "enabled": true,
+            "updated_at": "2026-12-03T08:45:50+00:00"
+          }
+        ],
+        "machine": {
+          "machine_id": "M01",
+          "status": "ONLINE",
+          "sellable": true,
+          "slots": [
+            {
+              "slot_id": "A1",
+              "sku_id": "I001",
+              "capacity": 20,
+              "qty_ref": 10,
+              "sale_state": "ON_SALE",
+              "sellable": true,
+              "amount_per_serving": 30,
+              "unit": "ml"
+            },
+            {
+              "slot_id": "A2",
+              "sku_id": "I002",
+              "capacity": 20,
+              "qty_ref": 10,
+              "sale_state": "ON_SALE",
+              "sellable": true,
+              "amount_per_serving": 10,
+              "unit": "ml"
+            },
+            {
+              "slot_id": "A3",
+              "sku_id": "I003",
+              "capacity": 20,
+              "qty_ref": 10,
+              "sale_state": "ON_SALE",
+              "sellable": true,
+              "amount_per_serving": 50,
+              "unit": "ml"
+            },
+            {
+              "slot_id": "A4",
+              "sku_id": "I004",
+              "capacity": 20,
+              "qty_ref": 10,
+              "sale_state": "ON_SALE",
+              "sellable": true,
+              "amount_per_serving": 10,
+              "unit": "g"
+            },
+            {
+              "slot_id": "A5",
+              "sku_id": "I005",
+              "capacity": 20,
+              "qty_ref": 10,
+              "sale_state": "ON_SALE",
+              "sellable": true,
+              "amount_per_serving": 1,
+              "unit": "个"
+            }
+          ],
+          "restock_pending": false
+        },
+        "user_summary": {
+          "user_id": "anon-84535062d8aa4dbcb1e7bdb73ed6f12b",
+          "buy_count": 0,
+          "favorite_drink": null,
+          "last_buy_at": null,
+          "total_amount_cents": 0
+        }
+      }
+    },
+    "failed_without_consumption": {
+      "request": {
+        "machine_id": "M01",
+        "items": {
+          "I001": 2,
+          "I003": 3
+        }
+      },
+      "created_order": {
+        "order_id": "c750167ef0a54c7ea2c2e508a5eeafc8",
+        "machine_id": "M01",
+        "payable_amount": 600,
+        "order_status": "pending_payment",
+        "payment_status": "unpaid",
+        "production_status": "not_started",
+        "inventory_status": "not_reserved",
+        "error_code": null,
+        "shortages": []
+      },
+      "result": {
+        "order_id": "c750167ef0a54c7ea2c2e508a5eeafc8",
+        "machine_id": "M01",
+        "payable_amount": 600,
+        "order_status": "refunded",
+        "payment_status": "refunded",
+        "production_status": "failed_no_consumption",
+        "inventory_status": "released",
+        "error_code": null,
+        "shortages": []
+      },
+      "after": {
+        "inventory": [
+          {
+            "ingredient_id": "I001",
+            "display_name": "咖啡液",
+            "unit": "ml",
+            "stock_qty": 300,
+            "reserved_qty": 0,
+            "available_qty": 300,
+            "safety_stock": 60,
+            "enabled": true,
+            "updated_at": "2026-12-03T08:45:50+00:00"
+          },
+          {
+            "ingredient_id": "I002",
+            "display_name": "糖浆",
+            "unit": "ml",
+            "stock_qty": 100,
+            "reserved_qty": 0,
+            "available_qty": 100,
+            "safety_stock": 20,
+            "enabled": true,
+            "updated_at": "2026-12-03T08:45:50+00:00"
+          },
+          {
+            "ingredient_id": "I003",
+            "display_name": "水",
+            "unit": "ml",
+            "stock_qty": 500,
+            "reserved_qty": 0,
+            "available_qty": 500,
+            "safety_stock": 100,
+            "enabled": true,
+            "updated_at": "2026-12-03T08:45:50+00:00"
+          },
+          {
+            "ingredient_id": "I004",
+            "display_name": "奶粉",
+            "unit": "g",
+            "stock_qty": 100,
+            "reserved_qty": 0,
+            "available_qty": 100,
+            "safety_stock": 20,
+            "enabled": true,
+            "updated_at": "2026-12-03T08:45:50+00:00"
+          },
+          {
+            "ingredient_id": "I005",
+            "display_name": "冰块",
+            "unit": "个",
+            "stock_qty": 10,
+            "reserved_qty": 0,
+            "available_qty": 10,
+            "safety_stock": 2,
+            "enabled": true,
+            "updated_at": "2026-12-03T08:45:50+00:00"
+          }
+        ],
+        "machine": {
+          "machine_id": "M01",
+          "status": "FAULT",
+          "sellable": false,
+          "slots": [
+            {
+              "slot_id": "A1",
+              "sku_id": "I001",
+              "capacity": 20,
+              "qty_ref": 10,
+              "sale_state": "PAUSED_FAULT",
+              "sellable": false,
+              "amount_per_serving": 30,
+              "unit": "ml"
+            },
+            {
+              "slot_id": "A2",
+              "sku_id": "I002",
+              "capacity": 20,
+              "qty_ref": 10,
+              "sale_state": "ON_SALE",
+              "sellable": true,
+              "amount_per_serving": 10,
+              "unit": "ml"
+            },
+            {
+              "slot_id": "A3",
+              "sku_id": "I003",
+              "capacity": 20,
+              "qty_ref": 10,
+              "sale_state": "ON_SALE",
+              "sellable": true,
+              "amount_per_serving": 50,
+              "unit": "ml"
+            },
+            {
+              "slot_id": "A4",
+              "sku_id": "I004",
+              "capacity": 20,
+              "qty_ref": 10,
+              "sale_state": "ON_SALE",
+              "sellable": true,
+              "amount_per_serving": 10,
+              "unit": "g"
+            },
+            {
+              "slot_id": "A5",
+              "sku_id": "I005",
+              "capacity": 20,
+              "qty_ref": 10,
+              "sale_state": "ON_SALE",
+              "sellable": true,
+              "amount_per_serving": 1,
+              "unit": "个"
+            }
+          ],
+          "restock_pending": false
+        },
+        "user_summary": {
+          "user_id": "anon-af339885069a481aba59b18957ba04ad",
+          "buy_count": 0,
+          "favorite_drink": null,
+          "last_buy_at": null,
+          "total_amount_cents": 0
+        }
+      }
+    },
+    "partial_dispense_full_refund": {
+      "request": {
+        "machine_id": "M01",
+        "items": {
+          "I001": 2,
+          "I003": 3
+        }
+      },
+      "created_order": {
+        "order_id": "aca135e6021247a3a60a929ae7b0a98f",
+        "machine_id": "M01",
+        "payable_amount": 600,
+        "order_status": "pending_payment",
+        "payment_status": "unpaid",
+        "production_status": "not_started",
+        "inventory_status": "not_reserved",
+        "error_code": null,
+        "shortages": []
+      },
+      "result": {
+        "order_id": "aca135e6021247a3a60a929ae7b0a98f",
+        "machine_id": "M01",
+        "payable_amount": 600,
+        "order_status": "refunded",
+        "payment_status": "refunded",
+        "production_status": "partial_consumption",
+        "inventory_status": "settled",
+        "error_code": null,
+        "shortages": []
+      },
+      "after": {
+        "inventory": [
+          {
+            "ingredient_id": "I001",
+            "display_name": "咖啡液",
+            "unit": "ml",
+            "stock_qty": 240,
+            "reserved_qty": 0,
+            "available_qty": 240,
+            "safety_stock": 60,
+            "enabled": true,
+            "updated_at": "2026-12-03T08:45:50+00:00"
+          },
+          {
+            "ingredient_id": "I002",
+            "display_name": "糖浆",
+            "unit": "ml",
+            "stock_qty": 100,
+            "reserved_qty": 0,
+            "available_qty": 100,
+            "safety_stock": 20,
+            "enabled": true,
+            "updated_at": "2026-12-03T08:45:50+00:00"
+          },
+          {
+            "ingredient_id": "I003",
+            "display_name": "水",
+            "unit": "ml",
+            "stock_qty": 500,
+            "reserved_qty": 0,
+            "available_qty": 500,
+            "safety_stock": 100,
+            "enabled": true,
+            "updated_at": "2026-12-03T08:45:50+00:00"
+          },
+          {
+            "ingredient_id": "I004",
+            "display_name": "奶粉",
+            "unit": "g",
+            "stock_qty": 100,
+            "reserved_qty": 0,
+            "available_qty": 100,
+            "safety_stock": 20,
+            "enabled": true,
+            "updated_at": "2026-12-03T08:45:50+00:00"
+          },
+          {
+            "ingredient_id": "I005",
+            "display_name": "冰块",
+            "unit": "个",
+            "stock_qty": 10,
+            "reserved_qty": 0,
+            "available_qty": 10,
+            "safety_stock": 2,
+            "enabled": true,
+            "updated_at": "2026-12-03T08:45:50+00:00"
+          }
+        ],
+        "machine": {
+          "machine_id": "M01",
+          "status": "FAULT",
+          "sellable": false,
+          "slots": [
+            {
+              "slot_id": "A1",
+              "sku_id": "I001",
+              "capacity": 20,
+              "qty_ref": 8,
+              "sale_state": "PAUSED_FAULT",
+              "sellable": false,
+              "amount_per_serving": 30,
+              "unit": "ml"
+            },
+            {
+              "slot_id": "A2",
+              "sku_id": "I002",
+              "capacity": 20,
+              "qty_ref": 10,
+              "sale_state": "ON_SALE",
+              "sellable": true,
+              "amount_per_serving": 10,
+              "unit": "ml"
+            },
+            {
+              "slot_id": "A3",
+              "sku_id": "I003",
+              "capacity": 20,
+              "qty_ref": 10,
+              "sale_state": "ON_SALE",
+              "sellable": true,
+              "amount_per_serving": 50,
+              "unit": "ml"
+            },
+            {
+              "slot_id": "A4",
+              "sku_id": "I004",
+              "capacity": 20,
+              "qty_ref": 10,
+              "sale_state": "ON_SALE",
+              "sellable": true,
+              "amount_per_serving": 10,
+              "unit": "g"
+            },
+            {
+              "slot_id": "A5",
+              "sku_id": "I005",
+              "capacity": 20,
+              "qty_ref": 10,
+              "sale_state": "ON_SALE",
+              "sellable": true,
+              "amount_per_serving": 1,
+              "unit": "个"
+            }
+          ],
+          "restock_pending": false
+        },
+        "user_summary": {
+          "user_id": "anon-d3d06cf4f81448caab61e562d199b89d",
+          "buy_count": 0,
+          "favorite_drink": null,
+          "last_buy_at": null,
+          "total_amount_cents": 0
+        }
+      }
+    },
+    "creation_insufficient_stock": {
+      "request": {
+        "machine_id": "M01",
+        "items": {
+          "I001": 1,
+          "I003": 3
+        }
+      },
+      "existing_order_ids": [
+        "2e9b179c84f44d229f6ebc2a82d3a69c",
+        "cb071be4a4d8420d87ad3d2e40a448a6"
+      ],
+      "new_order_created": false,
+      "error": {
+        "code": "INSUFFICIENT_STOCK",
+        "message": "库存不足，无法创建订单",
+        "errors": [],
+        "shortages": [
+          {
+            "ingredient_id": "I003",
+            "name": "水",
+            "amount": 50,
+            "unit": "ml"
+          }
+        ],
+        "recommendations": [
+          {
+            "drink_id": "D006",
+            "name": "双份浓美式",
+            "recipe_version": 1,
+            "items": [
+              {
+                "ingredient_id": "I001",
+                "amount_per_serving": 30,
+                "unit": "ml",
+                "ingredient_version": 1,
+                "unit_price": 300,
+                "quantity": 2,
+                "amount": 60
+              },
+              {
+                "ingredient_id": "I003",
+                "amount_per_serving": 50,
+                "unit": "ml",
+                "ingredient_version": 1,
+                "unit_price": 0,
+                "quantity": 2,
+                "amount": 100
+              }
+            ],
+            "stock_status": "AVAILABLE_AT_CHECK",
+            "additional_servings": 4
+          },
+          {
+            "drink_id": "D002",
+            "name": "奶咖",
+            "recipe_version": 1,
+            "items": [
+              {
+                "ingredient_id": "I001",
+                "amount_per_serving": 30,
+                "unit": "ml",
+                "ingredient_version": 1,
+                "unit_price": 300,
+                "quantity": 1,
+                "amount": 30
+              },
+              {
+                "ingredient_id": "I003",
+                "amount_per_serving": 50,
+                "unit": "ml",
+                "ingredient_version": 1,
+                "unit_price": 0,
+                "quantity": 2,
+                "amount": 100
+              },
+              {
+                "ingredient_id": "I004",
+                "amount_per_serving": 10,
+                "unit": "g",
+                "ingredient_version": 1,
+                "unit_price": 100,
+                "quantity": 2,
+                "amount": 20
+              }
+            ],
+            "stock_status": "AVAILABLE_AT_CHECK",
+            "additional_servings": 5
+          },
+          {
+            "drink_id": "D004",
+            "name": "香甜奶咖",
+            "recipe_version": 1,
+            "items": [
+              {
+                "ingredient_id": "I001",
+                "amount_per_serving": 30,
+                "unit": "ml",
+                "ingredient_version": 1,
+                "unit_price": 300,
+                "quantity": 1,
+                "amount": 30
+              },
+              {
+                "ingredient_id": "I003",
+                "amount_per_serving": 50,
+                "unit": "ml",
+                "ingredient_version": 1,
+                "unit_price": 0,
+                "quantity": 2,
+                "amount": 100
+              },
+              {
+                "ingredient_id": "I004",
+                "amount_per_serving": 10,
+                "unit": "g",
+                "ingredient_version": 1,
+                "unit_price": 100,
+                "quantity": 2,
+                "amount": 20
+              },
+              {
+                "ingredient_id": "I002",
+                "amount_per_serving": 10,
+                "unit": "ml",
+                "ingredient_version": 1,
+                "unit_price": 50,
+                "quantity": 1,
+                "amount": 10
+              }
+            ],
+            "stock_status": "AVAILABLE_AT_CHECK",
+            "additional_servings": 6
+          },
+          {
+            "drink_id": "D005",
+            "name": "冰奶咖",
+            "recipe_version": 1,
+            "items": [
+              {
+                "ingredient_id": "I001",
+                "amount_per_serving": 30,
+                "unit": "ml",
+                "ingredient_version": 1,
+                "unit_price": 300,
+                "quantity": 1,
+                "amount": 30
+              },
+              {
+                "ingredient_id": "I003",
+                "amount_per_serving": 50,
+                "unit": "ml",
+                "ingredient_version": 1,
+                "unit_price": 0,
+                "quantity": 2,
+                "amount": 100
+              },
+              {
+                "ingredient_id": "I004",
+                "amount_per_serving": 10,
+                "unit": "g",
+                "ingredient_version": 1,
+                "unit_price": 100,
+                "quantity": 2,
+                "amount": 20
+              },
+              {
+                "ingredient_id": "I005",
+                "amount_per_serving": 1,
+                "unit": "个",
+                "ingredient_version": 1,
+                "unit_price": 0,
+                "quantity": 3,
+                "amount": 3
+              }
+            ],
+            "stock_status": "AVAILABLE_AT_CHECK",
+            "additional_servings": 8
+          }
+        ],
+        "recommendation_error": null
+      },
+      "before": {
+        "inventory": [
+          {
+            "ingredient_id": "I001",
+            "display_name": "咖啡液",
+            "unit": "ml",
+            "stock_qty": 300,
+            "reserved_qty": 60,
+            "available_qty": 240,
+            "safety_stock": 60,
+            "enabled": true,
+            "updated_at": "2026-12-03T08:45:50+00:00"
+          },
+          {
+            "ingredient_id": "I002",
+            "display_name": "糖浆",
+            "unit": "ml",
+            "stock_qty": 100,
+            "reserved_qty": 0,
+            "available_qty": 100,
+            "safety_stock": 20,
+            "enabled": true,
+            "updated_at": "2026-12-03T08:45:50+00:00"
+          },
+          {
+            "ingredient_id": "I003",
+            "display_name": "水",
+            "unit": "ml",
+            "stock_qty": 500,
+            "reserved_qty": 400,
+            "available_qty": 100,
+            "safety_stock": 100,
+            "enabled": true,
+            "updated_at": "2026-12-03T08:45:50+00:00"
+          },
+          {
+            "ingredient_id": "I004",
+            "display_name": "奶粉",
+            "unit": "g",
+            "stock_qty": 100,
+            "reserved_qty": 0,
+            "available_qty": 100,
+            "safety_stock": 20,
+            "enabled": true,
+            "updated_at": "2026-12-03T08:45:50+00:00"
+          },
+          {
+            "ingredient_id": "I005",
+            "display_name": "冰块",
+            "unit": "个",
+            "stock_qty": 10,
+            "reserved_qty": 0,
+            "available_qty": 10,
+            "safety_stock": 2,
+            "enabled": true,
+            "updated_at": "2026-12-03T08:45:50+00:00"
+          }
+        ],
+        "machine": {
+          "machine_id": "M01",
+          "status": "ONLINE",
+          "sellable": true,
+          "slots": [
+            {
+              "slot_id": "A1",
+              "sku_id": "I001",
+              "capacity": 20,
+              "qty_ref": 10,
+              "sale_state": "ON_SALE",
+              "sellable": true,
+              "amount_per_serving": 30,
+              "unit": "ml"
+            },
+            {
+              "slot_id": "A2",
+              "sku_id": "I002",
+              "capacity": 20,
+              "qty_ref": 10,
+              "sale_state": "ON_SALE",
+              "sellable": true,
+              "amount_per_serving": 10,
+              "unit": "ml"
+            },
+            {
+              "slot_id": "A3",
+              "sku_id": "I003",
+              "capacity": 20,
+              "qty_ref": 10,
+              "sale_state": "ON_SALE",
+              "sellable": true,
+              "amount_per_serving": 50,
+              "unit": "ml"
+            },
+            {
+              "slot_id": "A4",
+              "sku_id": "I004",
+              "capacity": 20,
+              "qty_ref": 10,
+              "sale_state": "ON_SALE",
+              "sellable": true,
+              "amount_per_serving": 10,
+              "unit": "g"
+            },
+            {
+              "slot_id": "A5",
+              "sku_id": "I005",
+              "capacity": 20,
+              "qty_ref": 10,
+              "sale_state": "ON_SALE",
+              "sellable": true,
+              "amount_per_serving": 1,
+              "unit": "个"
+            }
+          ],
+          "restock_pending": false
+        },
+        "user_summary": {
+          "user_id": "anon-30aed797f8224df2a2afaf616fbe6424",
+          "buy_count": 0,
+          "favorite_drink": null,
+          "last_buy_at": null,
+          "total_amount_cents": 0
+        }
+      },
+      "after": {
+        "inventory": [
+          {
+            "ingredient_id": "I001",
+            "display_name": "咖啡液",
+            "unit": "ml",
+            "stock_qty": 300,
+            "reserved_qty": 60,
+            "available_qty": 240,
+            "safety_stock": 60,
+            "enabled": true,
+            "updated_at": "2026-12-03T08:45:50+00:00"
+          },
+          {
+            "ingredient_id": "I002",
+            "display_name": "糖浆",
+            "unit": "ml",
+            "stock_qty": 100,
+            "reserved_qty": 0,
+            "available_qty": 100,
+            "safety_stock": 20,
+            "enabled": true,
+            "updated_at": "2026-12-03T08:45:50+00:00"
+          },
+          {
+            "ingredient_id": "I003",
+            "display_name": "水",
+            "unit": "ml",
+            "stock_qty": 500,
+            "reserved_qty": 400,
+            "available_qty": 100,
+            "safety_stock": 100,
+            "enabled": true,
+            "updated_at": "2026-12-03T08:45:50+00:00"
+          },
+          {
+            "ingredient_id": "I004",
+            "display_name": "奶粉",
+            "unit": "g",
+            "stock_qty": 100,
+            "reserved_qty": 0,
+            "available_qty": 100,
+            "safety_stock": 20,
+            "enabled": true,
+            "updated_at": "2026-12-03T08:45:50+00:00"
+          },
+          {
+            "ingredient_id": "I005",
+            "display_name": "冰块",
+            "unit": "个",
+            "stock_qty": 10,
+            "reserved_qty": 0,
+            "available_qty": 10,
+            "safety_stock": 2,
+            "enabled": true,
+            "updated_at": "2026-12-03T08:45:50+00:00"
+          }
+        ],
+        "machine": {
+          "machine_id": "M01",
+          "status": "ONLINE",
+          "sellable": true,
+          "slots": [
+            {
+              "slot_id": "A1",
+              "sku_id": "I001",
+              "capacity": 20,
+              "qty_ref": 10,
+              "sale_state": "ON_SALE",
+              "sellable": true,
+              "amount_per_serving": 30,
+              "unit": "ml"
+            },
+            {
+              "slot_id": "A2",
+              "sku_id": "I002",
+              "capacity": 20,
+              "qty_ref": 10,
+              "sale_state": "ON_SALE",
+              "sellable": true,
+              "amount_per_serving": 10,
+              "unit": "ml"
+            },
+            {
+              "slot_id": "A3",
+              "sku_id": "I003",
+              "capacity": 20,
+              "qty_ref": 10,
+              "sale_state": "ON_SALE",
+              "sellable": true,
+              "amount_per_serving": 50,
+              "unit": "ml"
+            },
+            {
+              "slot_id": "A4",
+              "sku_id": "I004",
+              "capacity": 20,
+              "qty_ref": 10,
+              "sale_state": "ON_SALE",
+              "sellable": true,
+              "amount_per_serving": 10,
+              "unit": "g"
+            },
+            {
+              "slot_id": "A5",
+              "sku_id": "I005",
+              "capacity": 20,
+              "qty_ref": 10,
+              "sale_state": "ON_SALE",
+              "sellable": true,
+              "amount_per_serving": 1,
+              "unit": "个"
+            }
+          ],
+          "restock_pending": false
+        },
+        "user_summary": {
+          "user_id": "anon-30aed797f8224df2a2afaf616fbe6424",
+          "buy_count": 0,
+          "favorite_drink": null,
+          "last_buy_at": null,
+          "total_amount_cents": 0
+        }
+      }
+    }
+  }
+}
